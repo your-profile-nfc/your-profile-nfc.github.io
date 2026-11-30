@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte seu portfólio | YourProfile NFC</title>
+  <meta name="theme-color" content="#0f0e17">
+  <link rel="icon" href="img/perfil.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/montar.css">
+
+  <script src="js/montar.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ==================== FORMULÁRIO ==================== -->
+  <main>
+    <header class="topo">
+      <a class="voltar" href="index.html">← Voltar</a>
+      <span class="assinatura">your<span class="grad">profile</span> NFC</span>
+    </header>
+
+    <h1>Monte seu <span class="grad">portfólio</span></h1>
+    <p class="intro">Escolha o tipo, as cores e preencha seus dados. Você vê a prévia ao vivo e, no final, envia tudo pelo WhatsApp para a gente criar o seu.</p>
+
+    <form id="form" autocomplete="on">
+
+      <!-- 1. TIPO -->
+      <section class="etapa">
+        <h2><span class="n">1</span>Tipo de portfólio</h2>
+        <p class="dica">Escolha o que mais combina com você.</p>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="tipo" value="padrao" checked>
+            <span class="card"><span class="ico">✨</span><b>Padrão</b><small>Links, projetos e contato. Para criadores, fotógrafos, social medias.</small></span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="dev">
+            <span class="card"><span class="ico">💻</span><b>Desenvolvedor</b><small>Apresentação com foto, sobre mim, habilidades e projetos com código.</small></span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="servicos">
+            <span class="card"><span class="ico">📅</span><b>Profissional com agenda</b><small>O Padrão + serviços e agendamento. Dentistas, veterinários, barbeiros.</small></span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="vitrine">
+            <span class="card"><span class="ico">🛍️</span><b>Vitrine</b><small>Produtos com foto e preço, pedido direto no WhatsApp.</small></span></label>
+        </div>
+      </section>
+
+      <!-- 2. VISUAL -->
+      <section class="etapa">
+        <h2><span class="n">2</span>Cores e fonte</h2>
+        <p class="dica">Clique numa paleta pronta ou escolha as suas cores.</p>
+        <div class="paletas" id="paletas">
+          <button type="button" class="paleta" data-c="#8b5cf6,#0f0e17,#22d3ee" title="Neon"><span style="background:#8b5cf6"></span><span style="background:#0f0e17"></span><span style="background:#22d3ee"></span></button>
+          <button type="button" class="paleta" data-c="#1c1c1c,#f7f4ef,#b08d57" title="Off-white"><span style="background:#1c1c1c"></span><span style="background:#f7f4ef"></span><span style="background:#b08d57"></span></button>
+          <button type="button" class="paleta" data-c="#d9a62b,#221e1c,#f3ead8" title="Dourado"><span style="background:#d9a62b"></span><span style="background:#221e1c"></span><span style="background:#f3ead8"></span></button>
+          <button type="button" class="paleta" data-c="#e85d75,#fff5f6,#7a2e3a" title="Rosé"><span style="background:#e85d75"></span><span style="background:#fff5f6"></span><span style="background:#7a2e3a"></span></button>
+          <button type="button" class="paleta" data-c="#0e9f6e,#f2fbf7,#0b4f3a" title="Saúde"><span style="background:#0e9f6e"></span><span style="background:#f2fbf7"></span><span style="background:#0b4f3a"></span></button>
+          <button type="button" class="paleta" data-c="#22c55e,#0b1210,#38bdf8" title="Terminal"><span style="background:#22c55e"></span><span style="background:#0b1210"></span><span style="background:#38bdf8"></span></button>
+        </div>
+        <div class="cores">
+          <label class="cor"><b>Principal</b>Botões e destaques<input type="color" name="corPrincipal" value="#8b5cf6"></label>
+          <label class="cor"><b>Secundária</b>Fundo da página<input type="color" name="corSecundaria" value="#0f0e17"></label>
+          <label class="cor"><b>Terciária</b>Detalhes e bordas<input type="color" name="corTerciaria" value="#22d3ee"></label>
+        </div>
+
+        <p class="dica" style="margin:18px 0 10px">Estilo da fonte</p>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="fonte" value="moderna" checked>
+            <span class="card"><b style="font-family:Sora">Moderna</b><small>Limpa e direta</small></span></label>
+          <label class="opcao"><input type="radio" name="fonte" value="elegante">
+            <span class="card"><b style="font-family:'Cormorant Garamond';font-size:19px">Elegante</b><small>Clássica, sofisticada</small></span></label>
+          <label class="opcao"><input type="radio" name="fonte" value="tech">
+            <span class="card"><b style="font-family:'JetBrains Mono'">Tech</b><small>Estilo código</small></span></label>
+          <label class="opcao"><input type="radio" name="fonte" value="amigavel">
+            <span class="card"><b style="font-family:Quicksand">Amigável</b><small>Arredondada, leve</small></span></label>
+        </div>
+      </section>
+
+      <!-- 3. DADOS -->
+      <section class="etapa">
+        <h2><span class="n">3</span>Seus dados</h2>
+        <p class="dica">O que aparece no topo do seu portfólio.</p>
+        <div class="campos">
+          <div class="campo"><label for="nome">Nome ou marca *</label><input type="text" id="nome" name="nome" maxlength="40" placeholder="Ex.: Ana Souza"></div>
+          <div class="campo"><label for="titulo">Profissão / título *</label><input type="text" id="titulo" name="titulo" maxlength="60" placeholder="Ex.: Fotógrafa · Eventos"></div>
+          <div class="campo inteiro"><label for="bio">Frase curta sobre você <small>(opcional)</small></label><textarea id="bio" name="bio" maxlength="160" placeholder="Ex.: Transformo momentos em memórias."></textarea></div>
+          <div class="campo"><label for="whatsapp">WhatsApp *</label><input type="tel" id="whatsapp" name="whatsapp" maxlength="20" placeholder="(15) 99999-9999"></div>
+          <div class="campo"><label for="instagram">Instagram</label><input type="text" id="instagram" name="instagram" maxlength="40" placeholder="@seuperfil"></div>
+          <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" maxlength="80" placeholder="voce@email.com"></div>
+          <div class="campo"><label for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" maxlength="40" placeholder="Sorocaba · SP"></div>
+        </div>
+      </section>
+
+      <!-- 4. CONTEÚDO (muda conforme o tipo) -->
+      <section class="etapa">
+        <h2><span class="n">4</span>Conteúdo</h2>
+
+        <!-- PADRÃO -->
+        <div class="so-tipo" data-tipo="padrao servicos">
+          <p class="dica">Seus trabalhos ou projetos. As fotos você manda depois no WhatsApp.</p>
+          <div class="lista" id="lista-projetos"></div>
+          <button type="button" class="add" data-add="projetos">+ Adicionar projeto</button>
+        </div>
+
+        <!-- DEV -->
+        <div class="so-tipo" data-tipo="dev">
+          <p class="dica">Suas tecnologias e projetos.</p>
+          <div class="campos">
+            <div class="campo"><label for="github">GitHub</label><input type="text" id="github" name="github" maxlength="60" placeholder="github.com/usuario"></div>
+            <div class="campo"><label for="linkedin">LinkedIn</label><input type="text" id="linkedin" name="linkedin" maxlength="80" placeholder="linkedin.com/in/usuario"></div>
+            <div class="campo inteiro"><label for="sobre">Sobre mim</label><textarea id="sobre" name="sobre" maxlength="500" placeholder="Desenvolvedor focado em... Trabalho com..."></textarea></div>
+            <div class="campo inteiro"><label for="stack">Habilidades <small>(separe por vírgula)</small></label><input type="text" id="stack" name="stack" maxlength="300" placeholder="PHP, Laravel, JavaScript, SQL, Docker"></div>
+            <div class="campo inteiro"><label for="cv">Link do currículo <small>(Google Drive, PDF… opcional)</small></label><input type="url" id="cv" name="cv" maxlength="200" placeholder="https://"></div>
+          </div>
+          <div class="lista" id="lista-devprojetos" style="margin-top:12px"></div>
+          <button type="button" class="add" data-add="devprojetos">+ Adicionar projeto</button>
+        </div>
+
+        <!-- SERVIÇOS -->
+        <div class="so-tipo" data-tipo="servicos">
+          <h3 style="font-family:Sora;font-size:16px;margin:22px 0 4px">Agenda</h3>
+          <p class="dica" style="margin-left:0">Os serviços que você oferece. O cliente agenda pelo WhatsApp ou pelo seu link de agenda.</p>
+          <div class="lista" id="lista-servicos"></div>
+          <button type="button" class="add" data-add="servicos">+ Adicionar serviço</button>
+          <div class="campos" style="margin-top:14px">
+            <div class="campo inteiro"><label for="horarios">Horários de atendimento</label><input type="text" id="horarios" name="horarios" maxlength="120" placeholder="Seg a Sex 9h–19h · Sáb 9h–14h"></div>
+            <div class="campo inteiro"><label for="endereco">Endereço</label><input type="text" id="endereco" name="endereco" maxlength="120" placeholder="Rua Exemplo, 123 – Centro"></div>
+            <div class="campo inteiro"><label for="agenda">Link de agenda <small>(Google Agenda, Calendly… opcional, senão agenda pelo WhatsApp)</small></label><input type="url" id="agenda" name="agenda" maxlength="200" placeholder="https://"></div>
+          </div>
+        </div>
+
+        <!-- VITRINE -->
+        <div class="so-tipo" data-tipo="vitrine">
+          <p class="dica">Seus produtos. As fotos você manda depois no WhatsApp.</p>
+          <div class="lista" id="lista-produtos"></div>
+          <button type="button" class="add" data-add="produtos">+ Adicionar produto</button>
+          <div class="campos" style="margin-top:14px">
+            <div class="campo"><label for="entrega">Entrega</label><input type="text" id="entrega" name="entrega" maxlength="80" placeholder="Entrega na cidade · Retirada"></div>
+            <div class="campo"><label for="pagamento">Pagamento</label><input type="text" id="pagamento" name="pagamento" maxlength="80" placeholder="Pix, cartão, dinheiro"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FOTOS E VÍDEOS -->
+      <section class="etapa">
+        <h2><span class="n">5</span>Fotos e vídeos</h2>
+        <div class="foto-perfil">
+          <div class="mini" id="mini"></div>
+          <div class="campo" style="flex:1"><label for="foto">Foto de perfil ou logo <small>(só para a prévia)</small></label><input type="file" id="foto" accept="image/*"></div>
+        </div>
+        <div class="campo" style="margin-top:14px"><label for="videos">Links de vídeos <small>(YouTube, Instagram… um por linha)</small></label><textarea id="videos" name="videos" maxlength="600" placeholder="https://youtube.com/..."></textarea></div>
+        <p class="aviso">📎 Depois de enviar o pedido, mande na mesma conversa do WhatsApp a sua foto de perfil e as fotos dos projetos/produtos.</p>
+      </section>
+
+      <button type="submit" class="enviar">Enviar pedido pelo WhatsApp →</button>
+      <p class="erro" id="erro">Preencha nome, profissão e WhatsApp.</p>
+    </form>
+  </main>
+
+  <!-- ==================== PRÉVIA ==================== -->
+  <aside class="previa-col" id="previaCol">
+    <div>
+      <p class="rot">Prévia ao vivo</p>
+      <div class="celular"><div class="tela" id="tela"></div></div>
+      <button type="button" class="fechar-previa" id="fecharPrevia">Fechar prévia</button>
+    </div>
+  </aside>
+</div>
+
+<button type="button" class="ver-previa" id="verPrevia">👀 Ver prévia</button>
+
+<!-- Modelos das linhas das listas -->
+<template id="tpl-projetos">
+  <div class="item" data-lista="projetos"><button type="button" class="remover" aria-label="Remover">×</button>
+    <input type="text" class="inteiro" data-f="titulo" maxlength="60" placeholder="Título do projeto">
+    <input type="text" class="inteiro" data-f="descricao" maxlength="140" placeholder="Descrição curta">
+  </div>
+</template>
+<template id="tpl-devprojetos">
+  <div class="item" data-lista="devprojetos"><button type="button" class="remover" aria-label="Remover">×</button>
+    <input type="text" class="inteiro" data-f="titulo" maxlength="60" placeholder="Nome do projeto">
+    <input type="text" data-f="link" maxlength="150" placeholder="Link do projeto (site)">
+    <input type="text" data-f="repo" maxlength="150" placeholder="Link do repositório">
+    <input type="text" data-f="tecs" maxlength="80" placeholder="Tecnologias (ex.: React, Node)">
+    <input type="text" data-f="descricao" maxlength="140" placeholder="O que ele faz">
+  </div>
+</template>
+<template id="tpl-servicos">
+  <div class="item" data-lista="servicos"><button type="button" class="remover" aria-label="Remover">×</button>
+    <input type="text" class="inteiro" data-f="titulo" maxlength="60" placeholder="Serviço (ex.: Corte masculino)">
+    <input type="text" data-f="preco" maxlength="20" placeholder="Preço (ex.: R$ 40)">
+    <input type="text" data-f="duracao" maxlength="20" placeholder="Duração (ex.: 40 min)">
+  </div>
+</template>
+<template id="tpl-produtos">
+  <div class="item" data-lista="produtos"><button type="button" class="remover" aria-label="Remover">×</button>
+    <input type="text" data-f="titulo" maxlength="60" placeholder="Nome do produto">
+    <input type="text" data-f="preco" maxlength="20" placeholder="Preço">
+    <input type="text" class="inteiro" data-f="descricao" maxlength="120" placeholder="Descrição curta (opcional)">
+  </div>
+</template>
+</body>
+</html>
