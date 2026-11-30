@@ -1,3 +1,4 @@
+
     :root {
       --bg: #0f0e17; --surface: #17151f; --surface2: #1e1b29; --ink: #f4f4f7; --muted: #9a98a8; --line: #2a2737;
       --roxo: #8b5cf6; --ciano: #22d3ee; --grad: linear-gradient(135deg, var(--roxo), var(--ciano));
@@ -145,3 +146,35 @@
     .site .dev-proj p { font-size: 12.5px; margin-top: 6px; }
     .site .dev-links { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--p-principal-txt); }
     .site .video { height: 150px; border-radius: 12px; background: #000; display: grid; place-items: center; color: #fff; font-size: 28px; margin-top: 10px; }
+  
+    /* ---------- campos com R$, duração, horário e checkboxes ---------- */
+    .campo .label { font-size: 13px; font-weight: 600; }
+
+    .valor { position: relative; }
+    .valor span { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13.5px; font-weight: 600; pointer-events: none; }
+    .valor input { padding-left: 34px !important; }
+
+    .duracao { display: flex; gap: 6px; }
+    .duracao input { flex: 1; min-width: 0; }
+    .duracao select { width: 70px; padding: 9px 8px; font-size: 13.5px; }
+    input[type=number] { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--ink); font: inherit; font-size: 13.5px; width: 100%; }
+
+    .horario { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; align-items: center; }
+    .horario + .horario, .check-linha + .horario { margin-top: 8px; }
+    .horario[hidden] { display: none; }
+    .rotulo-dia { font-size: 14px; font-weight: 600; padding-left: 4px; }
+    .check-linha { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 500 !important; cursor: pointer; }
+    .check-linha input { accent-color: var(--ciano); width: 16px; height: 16px; }
+
+    .checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chk { position: relative; cursor: pointer; }
+    .chk input { position: absolute; opacity: 0; }
+    .chk span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 22px; background: var(--surface); border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 600; transition: border-color .2s, background .2s; }
+    .chk span::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--muted); flex-shrink: 0; }
+    .chk input:checked + span { border-color: var(--ciano); background: var(--surface2); }
+    .chk input:checked + span::before { background: var(--ciano); border-color: var(--ciano); box-shadow: inset 0 0 0 2px var(--surface2); }
+    .chk input:focus-visible + span { outline: 2px solid var(--roxo); outline-offset: 2px; }
+
+    select { appearance: none; -webkit-appearance: none; cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 26px !important; }

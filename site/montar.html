@@ -85,7 +85,7 @@
           <div class="campo"><label for="nome">Nome ou marca *</label><input type="text" id="nome" name="nome" maxlength="40" placeholder="Ex.: Ana Souza"></div>
           <div class="campo"><label for="titulo">Profissão / título *</label><input type="text" id="titulo" name="titulo" maxlength="60" placeholder="Ex.: Fotógrafa · Eventos"></div>
           <div class="campo inteiro"><label for="bio">Frase curta sobre você <small>(opcional)</small></label><textarea id="bio" name="bio" maxlength="160" placeholder="Ex.: Transformo momentos em memórias."></textarea></div>
-          <div class="campo"><label for="whatsapp">WhatsApp *</label><input type="tel" id="whatsapp" name="whatsapp" maxlength="20" placeholder="(15) 99999-9999"></div>
+          <div class="campo"><label for="whatsapp">WhatsApp *</label><input type="tel" id="whatsapp" name="whatsapp" class="js-tel" inputmode="numeric" maxlength="15" placeholder="(15) 99999-9999"></div>
           <div class="campo"><label for="instagram">Instagram</label><input type="text" id="instagram" name="instagram" maxlength="40" placeholder="@seuperfil"></div>
           <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" maxlength="80" placeholder="voce@email.com"></div>
           <div class="campo"><label for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" maxlength="40" placeholder="Sorocaba · SP"></div>
@@ -124,7 +124,26 @@
           <div class="lista" id="lista-servicos"></div>
           <button type="button" class="add" data-add="servicos">+ Adicionar serviço</button>
           <div class="campos" style="margin-top:14px">
-            <div class="campo inteiro"><label for="horarios">Horários de atendimento</label><input type="text" id="horarios" name="horarios" maxlength="120" placeholder="Seg a Sex 9h–19h · Sáb 9h–14h"></div>
+            <div class="campo inteiro">
+              <label for="dias">Horário de atendimento</label>
+              <div class="horario">
+                <select id="dias" name="dias">
+                  <option value="Seg a Sex">Seg a Sex</option>
+                  <option value="Seg a Sáb">Seg a Sáb</option>
+                  <option value="Ter a Sáb">Ter a Sáb</option>
+                  <option value="Ter a Sex">Ter a Sex</option>
+                  <option value="Todos os dias">Todos os dias</option>
+                </select>
+                <select id="abre" name="abre" class="js-horas" data-padrao="09:00" aria-label="Abre às"></select>
+                <select id="fecha" name="fecha" class="js-horas" data-padrao="18:00" aria-label="Fecha às"></select>
+              </div>
+              <label class="check-linha"><input type="checkbox" id="temSabado" name="temSabado"> Sábado com horário diferente</label>
+              <div class="horario" id="horarioSabado" hidden>
+                <span class="rotulo-dia">Sábado</span>
+                <select id="abreSab" name="abreSab" class="js-horas" data-padrao="09:00" aria-label="Sábado abre às"></select>
+                <select id="fechaSab" name="fechaSab" class="js-horas" data-padrao="13:00" aria-label="Sábado fecha às"></select>
+              </div>
+            </div>
             <div class="campo inteiro"><label for="endereco">Endereço</label><input type="text" id="endereco" name="endereco" maxlength="120" placeholder="Rua Exemplo, 123 – Centro"></div>
             <div class="campo inteiro"><label for="agenda">Link de agenda <small>(Google Agenda, Calendly… opcional, senão agenda pelo WhatsApp)</small></label><input type="url" id="agenda" name="agenda" maxlength="200" placeholder="https://"></div>
           </div>
@@ -136,8 +155,22 @@
           <div class="lista" id="lista-produtos"></div>
           <button type="button" class="add" data-add="produtos">+ Adicionar produto</button>
           <div class="campos" style="margin-top:14px">
-            <div class="campo"><label for="entrega">Entrega</label><input type="text" id="entrega" name="entrega" maxlength="80" placeholder="Entrega na cidade · Retirada"></div>
-            <div class="campo"><label for="pagamento">Pagamento</label><input type="text" id="pagamento" name="pagamento" maxlength="80" placeholder="Pix, cartão, dinheiro"></div>
+            <div class="campo inteiro">
+              <span class="label">Como o cliente recebe</span>
+              <div class="checks">
+                <label class="chk"><input type="checkbox" name="entrega" value="Retirada"><span>Retirada</span></label>
+                <label class="chk"><input type="checkbox" name="entrega" value="Entrega"><span>Entrega</span></label>
+              </div>
+            </div>
+            <div class="campo inteiro">
+              <span class="label">Formas de pagamento</span>
+              <div class="checks">
+                <label class="chk"><input type="checkbox" name="pagamento" value="Pix"><span>Pix</span></label>
+                <label class="chk"><input type="checkbox" name="pagamento" value="Cartão de crédito"><span>Cartão de crédito</span></label>
+                <label class="chk"><input type="checkbox" name="pagamento" value="Cartão de débito"><span>Cartão de débito</span></label>
+                <label class="chk"><input type="checkbox" name="pagamento" value="Dinheiro"><span>Dinheiro</span></label>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -150,7 +183,7 @@
           <div class="campo" style="flex:1"><label for="foto">Foto de perfil ou logo <small>(só para a prévia)</small></label><input type="file" id="foto" accept="image/*"></div>
         </div>
         <div class="campo" style="margin-top:14px"><label for="videos">Links de vídeos <small>(YouTube, Instagram… um por linha)</small></label><textarea id="videos" name="videos" maxlength="600" placeholder="https://youtube.com/..."></textarea></div>
-        <p class="aviso">📎 Depois de enviar o pedido, mande na mesma conversa do WhatsApp a sua foto de perfil e as fotos dos projetos/produtos.</p>
+        <p class="aviso">Depois de enviar o pedido, mande na mesma conversa do WhatsApp a sua foto de perfil e as fotos dos projetos/produtos.</p>
       </section>
 
       <button type="submit" class="enviar">Enviar pedido pelo WhatsApp →</button>
@@ -168,7 +201,7 @@
   </aside>
 </div>
 
-<button type="button" class="ver-previa" id="verPrevia">👀 Ver prévia</button>
+<button type="button" class="ver-previa" id="verPrevia">Ver prévia</button>
 
 <!-- Modelos das linhas das listas -->
 <template id="tpl-projetos">
@@ -189,14 +222,17 @@
 <template id="tpl-servicos">
   <div class="item" data-lista="servicos"><button type="button" class="remover" aria-label="Remover">×</button>
     <input type="text" class="inteiro" data-f="titulo" maxlength="60" placeholder="Serviço (ex.: Corte masculino)">
-    <input type="text" data-f="preco" maxlength="20" placeholder="Preço (ex.: R$ 40)">
-    <input type="text" data-f="duracao" maxlength="20" placeholder="Duração (ex.: 40 min)">
+    <div class="valor"><span>R$</span><input type="text" data-f="preco" class="js-valor" inputmode="numeric" maxlength="10" placeholder="0,00" aria-label="Preço"></div>
+    <div class="duracao">
+      <input type="number" data-f="duracao" min="1" max="999" placeholder="Duração" aria-label="Duração">
+      <select data-f="unidade" aria-label="Unidade"><option value="min">min</option><option value="h">h</option></select>
+    </div>
   </div>
 </template>
 <template id="tpl-produtos">
   <div class="item" data-lista="produtos"><button type="button" class="remover" aria-label="Remover">×</button>
     <input type="text" data-f="titulo" maxlength="60" placeholder="Nome do produto">
-    <input type="text" data-f="preco" maxlength="20" placeholder="Preço">
+    <div class="valor"><span>R$</span><input type="text" data-f="preco" class="js-valor" inputmode="numeric" maxlength="10" placeholder="0,00" aria-label="Preço"></div>
     <input type="text" class="inteiro" data-f="descricao" maxlength="120" placeholder="Descrição curta (opcional)">
   </div>
 </template>
