@@ -178,3 +178,19 @@
     select { appearance: none; -webkit-appearance: none; cursor: pointer;
       background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
       background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 26px !important; }
+
+    /* ---------- upload de fotos ---------- */
+    input[type=file] { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 10px; color: var(--muted); font: inherit; font-size: 13px; width: 100%; cursor: pointer; }
+    input[type=file]::file-selector-button { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; margin-right: 10px; font: inherit; font-weight: 600; cursor: pointer; }
+    .status-upload { font-size: 12.5px; color: var(--muted); min-height: 18px; }
+
+    .lista-fotos { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+    .lista-fotos li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 11px; }
+    .lista-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+    .lista-fotos .estado { display: block; padding: 4px 6px; color: var(--muted); }
+    .lista-fotos .barra-prog { height: 3px; background: var(--line); }
+    .lista-fotos .barra-prog i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .2s; }
+    .lista-fotos .tirar { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; line-height: 1; font-size: 14px; }
+    .consentimento { margin-top: 16px; color: var(--ink); }
+    .status-upload.ok, .lista-fotos .estado.ok { color: #4ade80; }
+    .status-upload.falha, .lista-fotos .estado.falha { color: #f87171; }

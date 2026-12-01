@@ -178,12 +178,27 @@
       <!-- 5. FOTOS E VÍDEOS -->
       <section class="etapa">
         <h2><span class="n">5</span>Fotos e vídeos</h2>
+        <p class="dica" style="margin-left:0">JPG, PNG ou WEBP, até 5 MB cada. As fotos são enviadas na hora e o link vai junto no pedido.</p>
+
         <div class="foto-perfil">
           <div class="mini" id="mini"></div>
-          <div class="campo" style="flex:1"><label for="foto">Foto de perfil ou logo <small>(só para a prévia)</small></label><input type="file" id="foto" accept="image/*"></div>
+          <div class="campo" style="flex:1">
+            <label for="foto">Foto de perfil ou logo</label>
+            <input type="file" id="foto" accept="image/jpeg,image/png,image/webp">
+            <p class="status-upload" id="statusPerfil"></p>
+          </div>
         </div>
+
+        <div class="campo" style="margin-top:16px">
+          <label for="fotosTrabalhos">Fotos dos trabalhos ou produtos <small>(até 8)</small></label>
+          <input type="file" id="fotosTrabalhos" accept="image/jpeg,image/png,image/webp" multiple>
+          <ul class="lista-fotos" id="listaFotos"></ul>
+        </div>
+
         <div class="campo" style="margin-top:14px"><label for="videos">Links de vídeos <small>(YouTube, Instagram… um por linha)</small></label><textarea id="videos" name="videos" maxlength="600" placeholder="https://youtube.com/..."></textarea></div>
-        <p class="aviso">Depois de enviar o pedido, mande na mesma conversa do WhatsApp a sua foto de perfil e as fotos dos projetos/produtos.</p>
+
+        <label class="check-linha consentimento"><input type="checkbox" id="consentimento" name="consentimento">
+          Autorizo o uso das fotos enviadas apenas para a criação do meu portfólio.</label>
       </section>
 
       <button type="submit" class="enviar">Enviar pedido pelo WhatsApp →</button>

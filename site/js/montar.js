@@ -3,7 +3,20 @@ const WHATSAPP_PEDIDOS = "5515998201818";
 
 const form = document.getElementById("form");
 const tela = document.getElementById("tela");
-let fotoPerfilUrl = "";
+let fotoPerfilUrl = "";   // URL local, só para a prévia
+
+// ---------- Upload (Cloudinary, upload não assinado) ----------
+// Público por natureza: o preset só permite enviar jpg/png/webp para a pasta "pedidos".
+const CLOUDINARY_CLOUD = "yourprofilenfc";
+const CLOUDINARY_PRESET = "pedidos_portfolio";
+const TIPOS_ACEITOS = ["image/jpeg", "image/png", "image/webp"];
+const TAMANHO_MAX_MB = 5;
+const MAX_FOTOS_TRABALHOS = 8;
+
+// estado dos envios
+const fotoPerfil = { url: "", enviando: false };
+let fotosTrabalhos = [];   // { id, previa, url, progresso, enviando, erro }
+let proximoId = 1;
 
 const FONTES = {
   moderna:  { titulo: "'Sora', sans-serif",               corpo: "'Manrope', sans-serif",   nome: "Moderna" },
@@ -62,6 +75,80 @@ function horaCurta(hora) {
   // 09:00 -> 9h ; 13:30 -> 13h30
   const [h, m] = hora.split(":");
   return `${Number(h)}h${m === "00" ? "" : m}`;
+}
+
+// ---------- upload ----------
+function validarArquivo(arquivo) {
+  if (!TIPOS_ACEITOS.includes(arquivo.type)) return "formato não aceito (use JPG, PNG ou WEBP)";
+  if (arquivo.size > TAMANHO_MAX_MB * 1024 * 1024) return `maior que ${TAMANHO_MAX_MB} MB`;
+  return "";
+}
+
+// envia um arquivo e chama aoProgredir(0..100); devolve a URL segura
+function enviarParaCloudinary(arquivo, aoProgredir) {
+  return new Promise((resolve, reject) => {
+    const dados = new FormData();
+    dados.append("file", arquivo);
+    dados.append("upload_preset", CLOUDINARY_PRESET);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`);
+    xhr.upload.addEventListener("progress", e => {
+      if (e.lengthComputable) aoProgredir(Math.round((e.loaded / e.total) * 100));
+    });
+    xhr.addEventListener("load", () => {
+      let resposta = {};
+      try { resposta = JSON.parse(xhr.responseText); } catch (e) { /* resposta inválida */ }
+      if (xhr.status === 200 && resposta.secure_url) resolve(resposta.secure_url);
+      else reject(new Error(resposta.error?.message || `erro ${xhr.status}`));
+    });
+    xhr.addEventListener("error", () => reject(new Error("falha de conexão")));
+    xhr.send(dados);
+  });
+}
+
+function uploadsEmAndamento() {
+  return fotoPerfil.enviando || fotosTrabalhos.some(f => f.enviando);
+}
+
+// desenha a lista de fotos dos trabalhos (texto via textContent, nunca innerHTML)
+function desenharListaFotos() {
+  const lista = document.getElementById("listaFotos");
+  lista.replaceChildren();
+  fotosTrabalhos.forEach(foto => {
+    const li = document.createElement("li");
+
+    const img = document.createElement("img");
+    img.src = foto.previa;
+    img.alt = "";
+    li.appendChild(img);
+
+    const barra = document.createElement("div");
+    barra.className = "barra-prog";
+    const preenchido = document.createElement("i");
+    preenchido.style.width = (foto.url ? 100 : foto.progresso) + "%";
+    barra.appendChild(preenchido);
+    li.appendChild(barra);
+
+    const estado = document.createElement("span");
+    estado.className = "estado" + (foto.url ? " ok" : foto.erro ? " falha" : "");
+    estado.textContent = foto.url ? "Enviada" : foto.erro ? foto.erro : `Enviando ${foto.progresso}%`;
+    li.appendChild(estado);
+
+    const tirar = document.createElement("button");
+    tirar.type = "button";
+    tirar.className = "tirar";
+    tirar.setAttribute("aria-label", "Remover foto");
+    tirar.textContent = "×";
+    tirar.addEventListener("click", () => {
+      URL.revokeObjectURL(foto.previa);
+      fotosTrabalhos = fotosTrabalhos.filter(f => f.id !== foto.id);
+      desenharListaFotos();
+    });
+    li.appendChild(tirar);
+
+    lista.appendChild(li);
+  });
 }
 
 // ---------- listas ----------
@@ -330,7 +417,14 @@ function montarMensagem(d) {
     l.push("", "*Vídeos*");
     d.videos.forEach(v => l.push(v));
   }
-  l.push("", "Vou enviar a foto de perfil e as fotos aqui na conversa.");
+  const fotosOk = fotosTrabalhos.filter(f => f.url);
+  if (fotoPerfil.url || fotosOk.length) {
+    l.push("", "*Fotos*");
+    if (fotoPerfil.url) l.push(`Perfil: ${fotoPerfil.url}`);
+    fotosOk.forEach((f, i) => l.push(`${i + 1}. ${f.url}`));
+  } else {
+    l.push("", "Vou enviar a foto de perfil e as fotos aqui na conversa.");
+  }
   return l.join("\n");
 }
 
@@ -363,12 +457,63 @@ document.getElementById("paletas").addEventListener("click", e => {
   render();
 });
 
-document.getElementById("foto").addEventListener("change", e => {
+// foto de perfil: prévia local + envio
+document.getElementById("foto").addEventListener("change", async e => {
   const arquivo = e.target.files[0];
+  const status = document.getElementById("statusPerfil");
+  status.className = "status-upload";
+  fotoPerfil.url = "";
   if (fotoPerfilUrl) URL.revokeObjectURL(fotoPerfilUrl);
-  fotoPerfilUrl = arquivo ? URL.createObjectURL(arquivo) : "";
-  document.getElementById("mini").style.backgroundImage = fotoPerfilUrl ? `url('${fotoPerfilUrl}')` : "";
+  fotoPerfilUrl = "";
+  document.getElementById("mini").style.backgroundImage = "";
   render();
+  if (!arquivo) { status.textContent = ""; return; }
+
+  const problema = validarArquivo(arquivo);
+  if (problema) {
+    status.textContent = `Não enviada: ${problema}.`;
+    status.classList.add("falha");
+    e.target.value = "";
+    return;
+  }
+
+  fotoPerfilUrl = URL.createObjectURL(arquivo);
+  document.getElementById("mini").style.backgroundImage = `url('${fotoPerfilUrl}')`;
+  render();
+
+  fotoPerfil.enviando = true;
+  try {
+    fotoPerfil.url = await enviarParaCloudinary(arquivo, p => { status.textContent = `Enviando ${p}%`; });
+    status.textContent = "Foto enviada.";
+    status.classList.add("ok");
+  } catch (erro) {
+    status.textContent = `Falha no envio: ${erro.message}. Tente de novo.`;
+    status.classList.add("falha");
+  } finally {
+    fotoPerfil.enviando = false;
+  }
+});
+
+// fotos dos trabalhos/produtos: várias de uma vez
+document.getElementById("fotosTrabalhos").addEventListener("change", e => {
+  const arquivos = [...e.target.files];
+  e.target.value = "";   // permite escolher os mesmos arquivos de novo
+
+  const vagas = MAX_FOTOS_TRABALHOS - fotosTrabalhos.length;
+  if (arquivos.length > vagas) alert(`Você pode enviar até ${MAX_FOTOS_TRABALHOS} fotos. ${vagas > 0 ? `Só as primeiras ${vagas} serão enviadas.` : ""}`);
+
+  arquivos.slice(0, Math.max(vagas, 0)).forEach(arquivo => {
+    const problema = validarArquivo(arquivo);
+    const foto = { id: proximoId++, previa: URL.createObjectURL(arquivo), url: "", progresso: 0, enviando: !problema, erro: problema ? `Não enviada: ${problema}` : "" };
+    fotosTrabalhos.push(foto);
+    if (problema) return;
+
+    enviarParaCloudinary(arquivo, p => { foto.progresso = p; desenharListaFotos(); })
+      .then(url => { foto.url = url; })
+      .catch(erro => { foto.erro = `Falha: ${erro.message}`; })
+      .finally(() => { foto.enviando = false; desenharListaFotos(); });
+  });
+  desenharListaFotos();
 });
 
 const previaCol = document.getElementById("previaCol");
@@ -382,6 +527,17 @@ form.addEventListener("submit", e => {
   const digitosZap = d.whatsapp.replace(/\D/g, "").length;
   if (!d.nome || !d.titulo || digitosZap < 10) {
     erro.textContent = digitosZap && digitosZap < 10 ? "WhatsApp incompleto: coloque DDD + número." : "Preencha nome, profissão e WhatsApp.";
+    erro.style.display = "block";
+    return;
+  }
+  if (uploadsEmAndamento()) {
+    erro.textContent = "Aguarde as fotos terminarem de enviar.";
+    erro.style.display = "block";
+    return;
+  }
+  const temFotos = fotoPerfil.url || fotosTrabalhos.some(f => f.url);
+  if (temFotos && !document.getElementById("consentimento").checked) {
+    erro.textContent = "Marque a autorização de uso das fotos.";
     erro.style.display = "block";
     return;
   }
